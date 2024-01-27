@@ -21,12 +21,12 @@ const http = require('http');
 const express = require('express');
 const app = express();
 app.get("/", (request, response) => {
-  console.log("koala-dm-bot | Hostlandı");
+  console.log("DiscordExplorer-dm-bot | Hostlandı");
   response.sendStatus(200);
 });
 app.listen(8000);
 setInterval(() => {
-  http.get(`https://koala-dm-bot.glitch.me/`);
+  http.get(`https://DiscordExplorer-dm-bot.glitch.me/`);
 }, 280000)
 //-----------------------------------------------\\
 

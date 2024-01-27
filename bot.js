@@ -137,5 +137,5 @@ client.login(ayarlar.token);
 //----------botu sese sokma--------------//
 
 client.on('ready', ()=>{
-client.channels.get('1200814743032713277').join()
+client.channels.get('1200865419616059539').join()
 })

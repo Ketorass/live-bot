@@ -137,5 +137,5 @@ client.login(process.env.TOKEN);
 //----------botu sese sokma--------------//
 
 client.on('ready', ()=>{
-client.channels.get('Ses Kanal ID').join()
+client.channels.get('ses kanal id').join()
 })

@@ -134,8 +134,3 @@ client.on('error', e => {
 
 client.login(process.env.TOKEN);
 
-//----------botu sese sokma--------------//
-
-client.on('ready', ()=>{
-client.channels.get('1198259882428731516').join()
-})

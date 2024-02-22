@@ -18,14 +18,14 @@ if (mesaj.length < 1) return message.channel.send('Birşey Yazmalısınız');
   console.log(`Duyuru: "${message.author.username}#${message.author.discriminator}" "${mesaj}"`);
 
       const mesajat = new Discord.RichEmbed()
-      .setColor('black')
+      .setColor('blue')
       .setDescription('' + mesaj + '')
 
       client.users.forEach(u => {
 u.sendEmbed(mesajat)
 })
 
-message.channel.send(`:white_check_mark: Mesaj basariyla **` + client.guilds.reduce((a, b) => a + b.memberCount, 0).toLocaleString() + `** kullanıcıya gönderildi. ~@parsher was here`);
+message.channel.send(`:white_check_mark: Mesaj basariyla **` + client.guilds.reduce((a, b) => a + b.memberCount, 0).toLocaleString() + `** kullanıcıya gönderildi. ~@skylesdll uğradı:)`);
 
 };
 
@@ -37,7 +37,7 @@ exports.conf = {
 };
 
 exports.help = {
-  name: 'duyur',
-  description: 'İstediğiniz şeyi bota duyurtur.',
-  usage: 'duyur [duyurmak istediğiniz şey]'
+  name: 'duyuru',
+  description: 'İstediğiniz şeyi DM yoluyla iletir..',
+  usage: 'duyuru [duyurmak istediğiniz şey]'
 };

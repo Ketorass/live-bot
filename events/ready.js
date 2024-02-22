@@ -13,7 +13,7 @@ module.exports = client => {
   //dnd = rahatsız etmeyin
   //online = çevrimiçi
   console.log(`                                                                                                                                                                     `)
-  client.user.setActivity(`Duyuru botu ~parsher ' `, { type: "LISTENING"});
+  client.user.setActivity(`Legal Baron Duyuru Sistemi ' `, { type: "WATCHING"});
   //LISTENING = DİNLİYOR
   //WATCHING = İZLİYOR
   //PLAYING = OYNUYOR 

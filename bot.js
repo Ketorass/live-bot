@@ -1,9 +1,12 @@
 const { Client, GatewayIntentBits, Collection, Partials, EmbedBuilder } = require('discord.js');
 const fs = require('fs');
 
-const ayarlar = require('./ayarlar.json');
-const token = process.env.TOKEN || ayarlar.token;
-const prefix = ayarlar.prefix;
+let prefix = "!";
+try {
+    const ayarlar = require('./ayarlar.json');
+    prefix = ayarlar.prefix || prefix;
+} catch (e) {}
+const token = process.env.TOKEN;
 
 const client = new Client({
     intents: [

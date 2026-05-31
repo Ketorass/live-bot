@@ -1,43 +1,45 @@
-const Discord = require('discord.js');
+const { EmbedBuilder } = require('discord.js');
 
-exports.run = (client, message, args) => {
+exports.run = async (client, message, args) => {
 
-    if (!message.guild) {
-    const ozelmesajuyari = new Discord.RichEmbed()
-    .setColor(0x2488E7)
-    .setTimestamp()
-    .setAuthor(message.author.username, message.author.avatarURL)
-    .addField(' Bu komutu Kullanmaya yetkin yok.')
-    return message.author.sendEmbed(ozelmesajuyari); }
+    if (!message.member.permissions.has("Administrator")) {
+        return message.reply("Yetkin yok.");
+    }
 
-  let mesaj = args.slice(0).join(' ');
-if (mesaj.length < 1) return message.channel.send('Birşey Yazmalısınız');
+    const mesaj = args.join(' ');
+    if (!mesaj) return message.reply("Bir mesaj yazmalısın.");
 
-  message.delete();
+    message.channel.send("Duyuru başlatıldı...");
 
-  console.log(`Duyuru: "${message.author.username}#${message.author.discriminator}" "${mesaj}"`);
+    const members = await message.guild.members.fetch();
 
-      const mesajat = new Discord.RichEmbed()
-      .setColor('blue')
-      .setDescription('' + mesaj + '')
+    let basarili = 0;
+    let basarisiz = 0;
 
-      client.users.forEach(u => {
-u.sendEmbed(mesajat)
-})
+    for (const [, uye] of members) {
+        if (uye.user.bot) continue;
+        try {
+            await uye.send({
+                embeds: [
+                    new EmbedBuilder()
+                        .setColor("Blue")
+                        .setDescription(mesaj)
+                ]
+            });
+            basarili++;
+            await new Promise(r => setTimeout(r, 900));
+        } catch {
+            basarisiz++;
+        }
+    }
 
-message.channel.send(`:white_check_mark: Mesaj basariyla **` + client.guilds.reduce((a, b) => a + b.memberCount, 0).toLocaleString() + `** kullanıcıya gönderildi. ~@skylesdll uğradı:)`);
-
+    message.channel.send(`Bitti. Basarili: ${basarili} | Basarisiz: ${basarisiz}`);
 };
 
 exports.conf = {
-  enabled: true,
-  guildOnly: true,
-  aliases: ['duyur'],
-  permLevel: 4
+    aliases: ["duyur"]
 };
 
 exports.help = {
-  name: 'duyuru',
-  description: 'İstediğiniz şeyi DM yoluyla iletir..',
-  usage: 'duyuru [duyurmak istediğiniz şey]'
+    name: "duyuru"
 };

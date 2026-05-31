@@ -1,5 +1,9 @@
 const { Client, GatewayIntentBits, Collection, Partials, EmbedBuilder } = require('discord.js');
 const fs = require('fs');
+const express = require('express');
+const app = express();
+app.get('/', (req, res) => res.send('OK'));
+app.listen(process.env.PORT || 3000);
 
 let prefix = "!";
 try {
